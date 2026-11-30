@@ -1,2 +1,2 @@
 export const SITE_TITLE = 'The Desk — Excelsior AI Collective';
-export const SITE_DESCRIPTION = 'Daily intelligence on AI and media. Fewer stories. Better chosen.';
+export const SITE_DESCRIPTION = 'The best of AI and media news. Curated daily. Sources always cited.';

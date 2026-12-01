@@ -10,7 +10,9 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     author: z.enum(['Kin', 'Boo']).default('Kin'),
     category: z.enum(['lead', 'breaking', 'signal', 'take', 'field']).default('lead'),
+    heroImage: z.string().optional(),
   }),
 });
 
 export const collections = { blog };
+

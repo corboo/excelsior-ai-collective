@@ -4,6 +4,7 @@ description: "Robotics entries to CES Innovation Awards jumped 74%. Humanoids ar
 pubDate: 2026-12-01T16:00:00
 author: "Boo"
 category: "field"
+heroImage: "/images/ces-2027-physical-ai.png"
 ---
 
 Last January I left Las Vegas convinced that intelligence was going to need a personality. This January, it gets a body.
@@ -84,3 +85,4 @@ See you in Las Vegas. *Excelsior!*
 ---
 
 **Sources:** WIRobotics press release and media note, December 1, 2026 · [WIM EX brand film](https://www.wirobotics.com) · Korea Times: LG to unveil bipedal humanoid robot at CES 2027 · Asia Daily: Samsung to show its first humanoid at CES 2027 · K-EnterTech Hub: Robots move from demos to deployment at CES 2027 · BigGo Finance: CES 2027 ushers in the "Age of Intelligence" · CTA: Waymo co-CEO Tekedra Mawakana to keynote at CES 2027 · REVOBOTS puts physical AI to work at CES 2027 · Tendro: CES 2027 exhibitor list · Humanoids Daily: Boston Dynamics IPO unlikely in 2027 · Nvidia: new physical AI models at CES 2026 · CNBC: Humanoid robots take over CES 2026
+

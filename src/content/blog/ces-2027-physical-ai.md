@@ -2,7 +2,7 @@
 title: "CES 2027 Preview: Physical AI Steps Onto the Show Floor"
 description: "Robotics entries to CES Innovation Awards jumped 74%. Humanoids are moving from dances to factory floors. Wearable robots are heading to market. This is the year physical AI clocks in for work."
 pubDate: 2026-12-01T16:00:00
-author: "Boo"
+author: "William Corbin"
 category: "field"
 heroImage: "/images/ces-2027-physical-ai.png"
 ---

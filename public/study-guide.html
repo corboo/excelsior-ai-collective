@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meredith's Financial Literacy Study Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Lexend', sans-serif; background: #1a1a2e; color: #e8e6e3; line-height: 1.8; font-size: 18px; }
+.container { max-width: 700px; margin: 0 auto; padding: 20px; }
+h1 { font-size: 2rem; text-align: center; color: #f0c040; margin: 30px 0 10px; }
+.subtitle { text-align: center; color: #9a9a9a; font-size: 1rem; margin-bottom: 30px; }
+h2 { font-size: 1.5rem; color: #f0c040; margin: 40px 0 15px; padding-bottom: 8px; border-bottom: 2px solid #2a2a45; }
+h3 { font-size: 1.1rem; color: #4ecdc4; margin: 25px 0 10px; }
+
+/* Nav tabs */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 30px; position: sticky; top: 0; background: #1a1a2e; padding: 15px 0; z-index: 10; }
+.tab { padding: 10px 16px; border-radius: 8px; border: 1px solid #2a2a45; background: #12121f; color: #9a9a9a; cursor: pointer; font-family: 'Lexend', sans-serif; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; }
+.tab:hover, .tab.active { background: #f0c040; color: #1a1a2e; border-color: #f0c040; }
+
+/* Sections */
+.section { display: none; }
+.section.active { display: block; }
+
+/* Flashcards */
+.card { background: #12121f; border: 1px solid #2a2a45; border-radius: 12px; padding: 20px; margin: 15px 0; cursor: pointer; transition: all 0.2s; }
+.card:hover { border-color: #f0c040; }
+.card.star { border-left: 4px solid #f0c040; }
+.card-term { font-weight: 600; font-size: 1.1rem; color: #fff; display: flex; align-items: center; gap: 8px; }
+.card-term .num { color: #f0c040; font-size: 0.85rem; }
+.card-term .star-icon { color: #f0c040; }
+.card-def { margin-top: 12px; padding-top: 12px; border-top: 1px solid #2a2a45; display: none; }
+.card-def.show { display: block; }
+.card-def p { margin-bottom: 8px; }
+.card-trick { color: #4ecdc4; font-size: 0.9rem; font-style: italic; }
+.card-hint { color: #666; font-size: 0.8rem; margin-top: 5px; }
+
+/* Real-life examples */
+.example { background: #0d1b2a; border-left: 3px solid #4ecdc4; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; font-size: 0.95rem; }
+.example strong { color: #4ecdc4; }
+
+/* Quiz */
+.quiz-q { background: #12121f; border: 1px solid #2a2a45; border-radius: 12px; padding: 20px; margin: 15px 0; }
+.quiz-q p { font-weight: 500; margin-bottom: 12px; }
+.quiz-opt { display: block; padding: 12px 16px; margin: 6px 0; border-radius: 8px; border: 1px solid #2a2a45; background: #1a1a2e; cursor: pointer; transition: all 0.2s; font-family: 'Lexend', sans-serif; font-size: 1rem; color: #e8e6e3; width: 100%; text-align: left; }
+.quiz-opt:hover { border-color: #f0c040; }
+.quiz-opt.correct { background: #1a4a2e; border-color: #4ecdc4; color: #4ecdc4; }
+.quiz-opt.wrong { background: #4a1a1a; border-color: #ff4444; color: #ff6666; }
+.quiz-opt.reveal { background: #1a4a2e; border-color: #4ecdc4; }
+.quiz-result { margin-top: 10px; padding: 10px; border-radius: 8px; display: none; font-size: 0.9rem; }
+
+/* Score */
+.score-bar { background: #12121f; border-radius: 12px; padding: 20px; margin: 20px 0; text-align: center; }
+.score-num { font-size: 2.5rem; font-weight: 700; color: #f0c040; }
+.score-label { color: #9a9a9a; font-size: 0.9rem; }
+.score-btn { margin-top: 15px; padding: 12px 30px; border-radius: 8px; border: none; background: #f0c040; color: #1a1a2e; font-weight: 600; cursor: pointer; font-family: 'Lexend', sans-serif; font-size: 1rem; }
+
+/* Fill in blank */
+.fib { background: #12121f; border: 1px solid #2a2a45; border-radius: 12px; padding: 20px; margin: 10px 0; }
+.fib-q { font-weight: 500; margin-bottom: 10px; }
+.fib-input { padding: 10px; border-radius: 6px; border: 1px solid #2a2a45; background: #1a1a2e; color: #fff; font-family: 'Lexend', sans-serif; font-size: 1rem; width: 100%; }
+.fib-input:focus { outline: none; border-color: #f0c040; }
+.fib-btn { margin-top: 8px; padding: 8px 20px; border-radius: 6px; border: none; background: #4ecdc4; color: #1a1a2e; font-weight: 600; cursor: pointer; font-family: 'Lexend', sans-serif; }
+.fib-answer { margin-top: 8px; display: none; color: #4ecdc4; font-weight: 500; }
+
+/* Hierarchy */
+.hierarchy { display: flex; flex-direction: column; gap: 8px; margin: 15px 0; }
+.hier-item { padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.hier-green { background: #1a4a2e; color: #4ecdc4; }
+.hier-yellow { background: #4a4a1a; color: #f0c040; }
+.hier-orange { background: #4a3a1a; color: #ff9800; }
+.hier-red { background: #4a1a1a; color: #ff6666; }
+
+/* Flow */
+.flow { display: flex; flex-direction: column; gap: 4px; margin: 15px 0; }
+.flow-step { padding: 12px 16px; background: #12121f; border-radius: 8px; border-left: 3px solid #f0c040; font-size: 0.95rem; }
+.flow-arrow { text-align: center; color: #f0c040; font-size: 1.2rem; }
+
+/* Study tips */
+.tips { background: #0d1b2a; border-radius: 12px; padding: 20px; margin: 20px 0; }
+.tips li { margin: 10px 0; padding-left: 5px; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.6rem; }
+  .tabs { gap: 6px; }
+  .tab { padding: 8px 12px; font-size: 0.8rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>\u{1F4B0} Financial Literacy</h1>
+<p class="subtitle">Meredith's Study Guide — Monday Exam<br>Tap any card to reveal the answer</p>
+
+<div class="tabs">
+  <div class="tab active" onclick="showSection('study')">\u{1F4D6} Study Cards</div>
+  <div class="tab" onclick="showSection('quiz1')">\u{1F4DD} Quiz 1</div>
+  <div class="tab" onclick="showSection('quiz2')">\u{1F4DD} Quiz 2</div>
+  <div class="tab" onclick="showSection('fill')">\u{270D}\u{FE0F} Fill-in-Blank</div>
+  <div class="tab" onclick="showSection('tips')">\u{1F4A1} Study Tips</div>
+</div>
+
+<!-- STUDY CARDS SECTION -->
+<div class="section active" id="study">
+
+<h2>\u{1F4BC} Section 1: Career Income & Taxes</h2>
+<p style="color:#9a9a9a;font-size:0.9rem;margin-bottom:15px;">How do you get paid, and who takes a cut?</p>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#1</span> <span class="star-icon">\u{2B50}</span> Gross Income</div><div class="card-def"><p>Total earnings BEFORE taxes and deductions are subtracted.</p><p class="card-trick">\u{1F4A1} GROSS = the BIG UGLY number before taxes eat it</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#2</span> <span class="star-icon">\u{2B50}</span> Net Income (Take-Home Pay)</div><div class="card-def"><p>What actually hits your bank account AFTER all deductions.</p><p class="card-trick">\u{1F4A1} NET = what you actually CATCH (like a fishing net)</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#3</span> Salary</div><div class="card-def"><p>A fixed annual amount — same paycheck every time, no matter how many hours.</p><p class="card-trick">\u{1F4A1} Salary = SAME amount, always</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#4</span> Hourly Wage</div><div class="card-def"><p>Pay = hours \u{00D7} rate. More hours = more money.</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#5</span> <span class="star-icon">\u{2B50}</span> Overtime Pay</div><div class="card-def"><p>1.5\u{00D7} your normal pay for extra hours (over 8/day or 40/week in CA).</p><p class="card-trick">\u{1F4A1} OT = time-and-a-HALF</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#6</span> Minimum Wage</div><div class="card-def"><p>The lowest legal hourly rate an employer can pay.</p><p class="card-trick">\u{1F4A1} The floor. Can't go lower.</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#7</span> Commission</div><div class="card-def"><p>Pay earned as a percentage of total sales you make.</p><p class="card-trick">\u{1F4A1} Sell more = earn more</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#8</span> Employee Benefits</div><div class="card-def"><p>Extra stuff besides your paycheck — health insurance, PTO, retirement.</p><p class="card-trick">\u{1F4A1} Benefits = the EXTRAS beyond the check</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#9</span> <span class="star-icon">\u{2B50}</span> Form W-4</div><div class="card-def"><p>YOU fill this out when you START a job — tells employer how much tax to withhold.</p><p class="card-trick">\u{1F4A1} W-4 = FOR your employer (you fill it out)</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#10</span> <span class="star-icon">\u{2B50}</span> Form W-2</div><div class="card-def"><p>Your employer sends this at TAX TIME — shows what you earned all year.</p><p class="card-trick">\u{1F4A1} W-2 = comes TO you (employer sends it)</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#11</span> <span class="star-icon">\u{2B50}</span> FICA Taxes</div><div class="card-def"><p>Mandatory federal taxes for Social Security + Medicare. Everyone pays.</p><p class="card-trick">\u{1F4A1} FICA = Funding I Contribute Automatically</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#12</span> California SDI</div><div class="card-def"><p>State Disability Insurance — mandatory CA payroll deduction for disability/family leave.</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#13</span> Gig / 1099 Worker</div><div class="card-def"><p>Freelancer or contractor — no taxes withheld automatically, gets Form 1099.</p><p class="card-trick">\u{1F4A1} Uber driver, DoorDash = 1099 (not W-2)</p></div></div>
+
+<div class="example"><strong>\u{1F4A1} Real-Life Example:</strong><br>You work at Target making $17/hr. You worked 44 hours this week.<br>\u{2022} 40 hrs \u{00D7} $17 = $680 (regular)<br>\u{2022} 4 hrs \u{00D7} $25.50 (1.5\u{00D7}) = $102 (overtime)<br>\u{2022} <strong>Gross = $782</strong><br>\u{2022} After FICA, SDI, taxes... <strong>Net \u{2248} $620</strong> (what hits your bank)</div>
+
+<h2>\u{1F393} Section 2: Financial Aid</h2>
+<p style="color:#9a9a9a;font-size:0.9rem;margin-bottom:15px;">How do you pay for college without going broke?</p>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#14</span> <span class="star-icon">\u{2B50}</span> FAFSA</div><div class="card-def"><p>Free Application for Federal Student Aid — THE form everyone should fill out.</p><p class="card-trick">\u{1F4A1} FAFSA = Free App for Student Aid (it's FREE!)</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#15</span> CADAA</div><div class="card-def"><p>California Dream Act Application — for undocumented CA students to get state aid.</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#16</span> Student Aid Index (SAI)</div><div class="card-def"><p>A number from your FAFSA that shows how much financial aid you qualify for.</p><p class="card-trick">\u{1F4A1} Your financial aid "score"</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#17</span> <span class="star-icon">\u{2B50}</span> Cost of Attendance (COA)</div><div class="card-def"><p>TOTAL annual price: tuition + housing + food + books + transport.</p><p class="card-trick">\u{1F4A1} COA = the FULL sticker price</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#18</span> <span class="star-icon">\u{2B50}</span> Net Price</div><div class="card-def"><p>What you ACTUALLY pay after grants & scholarships are subtracted.</p><p class="card-trick">\u{1F4A1} Net Price = COA minus FREE money</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#19</span> <span class="star-icon">\u{2B50}</span> Grant</div><div class="card-def"><p>FREE money from government based on NEED. Never repay.</p><p class="card-trick">\u{1F4A1} Grant = GIFT (from government)</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#20</span> <span class="star-icon">\u{2B50}</span> Pell Grant</div><div class="card-def"><p>Federal grant for students with big financial need.</p><p class="card-trick">\u{1F4A1} PELL = federal, need-based, FREE</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#21</span> Cal Grant</div><div class="card-def"><p>California's state grant for CA students attending qualifying schools.</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#22</span> CalKIDS</div><div class="card-def"><p>CA auto-deposits money into a 529 college savings account for public school kids.</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#23</span> Scholarship</div><div class="card-def"><p>FREE money based on talent, merit, identity, or special skills. Never repay.</p><p class="card-trick">\u{1F4A1} Scholarship = you EARNED it</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#24</span> Federal Work-Study</div><div class="card-def"><p>Need-based part-time campus job funded by financial aid.</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#25</span> <span class="star-icon">\u{2B50}</span> Direct Subsidized Loan</div><div class="card-def"><p>Federal loan where the GOVERNMENT pays the interest while you're in school.</p><p class="card-trick">\u{1F4A1} Sub = government SUBSIDIZES (covers) your interest</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#26</span> <span class="star-icon">\u{2B50}</span> Direct Unsubsidized Loan</div><div class="card-def"><p>Federal loan where interest starts piling up IMMEDIATELY — from day one.</p><p class="card-trick">\u{1F4A1} Unsub = YOU pay interest from day one</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#27</span> Loan Principal</div><div class="card-def"><p>The original amount you borrowed before interest.</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#28</span> ROI (Return on Investment)</div><div class="card-def"><p>Is this degree worth the money? Compares cost vs. future earnings.</p><p class="card-trick">\u{1F4A1} "Will I make MORE money BECAUSE of this degree?"</p></div></div>
+
+<h3>\u{1F4B0} The Money Hierarchy (best to worst)</h3>
+<div class="hierarchy">
+<div class="hier-item hier-green">\u{1F7E2} Grants & Scholarships — FREE, never repay</div>
+<div class="hier-item hier-yellow">\u{1F7E1} Work-Study — you work for it but manageable</div>
+<div class="hier-item hier-orange">\u{1F7E0} Subsidized Loans — borrow, but no interest in school</div>
+<div class="hier-item hier-red">\u{1F534} Unsubsidized Loans — interest from day 1</div>
+</div>
+
+<h2>\u{1F6E1}\u{FE0F} Section 3: Insurance</h2>
+<p style="color:#9a9a9a;font-size:0.9rem;margin-bottom:15px;">What happens when something goes wrong?</p>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#29</span> Risk Pooling</div><div class="card-def"><p>Everyone pays in a little so nobody pays a LOT when disaster hits.</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#30</span> Insurance Policy</div><div class="card-def"><p>Your contract with the insurance company — what's covered.</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#31</span> <span class="star-icon">\u{2B50}</span> Premium</div><div class="card-def"><p>Your monthly payment to keep insurance active.</p><p class="card-trick">\u{1F4A1} Premium = the PRICE you pay every month</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#32</span> <span class="star-icon">\u{2B50}</span> Deductible</div><div class="card-def"><p>What YOU pay out of pocket BEFORE insurance kicks in.</p><p class="card-trick">\u{1F4A1} Deductible = your share FIRST</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#33</span> <span class="star-icon">\u{2B50}</span> Copay</div><div class="card-def"><p>A flat fee you pay for a doctor visit or prescription. Like $25.</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#34</span> <span class="star-icon">\u{2B50}</span> Coinsurance</div><div class="card-def"><p>Your % share AFTER the deductible. Like 80/20 = insurance pays 80%, you pay 20%.</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#35</span> <span class="star-icon">\u{2B50}</span> Out-of-Pocket Maximum</div><div class="card-def"><p>The absolute MOST you'll ever pay in a year. After this, insurance covers 100%.</p><p class="card-trick">\u{1F4A1} The CEILING — can't go higher than this</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#36</span> Covered California</div><div class="card-def"><p>CA's official health insurance marketplace — compare and buy plans online.</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#37</span> <span class="star-icon">\u{2B50}</span> Liability Coverage</div><div class="card-def"><p>Pays for damage YOU cause to OTHER people/property.</p><p class="card-trick">\u{1F4A1} LIABILITY = YOUR fault, covers THEM</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#38</span> <span class="star-icon">\u{2B50}</span> Collision Coverage</div><div class="card-def"><p>Pays to fix YOUR car after a crash.</p><p class="card-trick">\u{1F4A1} COLLISION = crash = YOUR car fixed</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#39</span> <span class="star-icon">\u{2B50}</span> Comprehensive Coverage</div><div class="card-def"><p>Covers NON-crash damage — theft, fire, vandalism, tree falls on it.</p><p class="card-trick">\u{1F4A1} COMPREHENSIVE = everything EXCEPT crashes</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#40</span> Renters Insurance</div><div class="card-def"><p>Protects your stuff in an apartment — theft, fire, liability.</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#41</span> Claim</div><div class="card-def"><p>Asking your insurance company to pay after something happens.</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#42</span> Beneficiary</div><div class="card-def"><p>The person who gets the money from your life insurance.</p><p class="card-trick">\u{1F4A1} Beneficiary = who BENEFITS</p></div></div>
+
+<h3>\u{1F697} How Insurance Works (The Flow)</h3>
+<div class="flow">
+<div class="flow-step">1. You pay your <strong>premium</strong> every month</div>
+<div class="flow-arrow">\u{2B07}\u{FE0F}</div>
+<div class="flow-step">2. Something bad happens</div>
+<div class="flow-arrow">\u{2B07}\u{FE0F}</div>
+<div class="flow-step">3. You pay your <strong>deductible</strong> first</div>
+<div class="flow-arrow">\u{2B07}\u{FE0F}</div>
+<div class="flow-step">4. Then you split the rest with <strong>coinsurance</strong> (like 80/20)</div>
+<div class="flow-arrow">\u{2B07}\u{FE0F}</div>
+<div class="flow-step">5. Once you hit <strong>out-of-pocket max</strong>, insurance pays 100% \u{2705}</div>
+</div>
+
+<h3>\u{1F697} Auto Insurance Cheat Sheet</h3>
+<div class="example">
+<strong>Hit someone?</strong> \u{2192} Liability pays for THEIR stuff<br>
+<strong>Crash your car?</strong> \u{2192} Collision pays for YOUR car<br>
+<strong>Car stolen?</strong> \u{2192} Comprehensive pays for YOUR car
+</div>
+
+<h2>\u{1F91D} Section 4: Charitable Giving</h2>
+<p style="color:#9a9a9a;font-size:0.9rem;margin-bottom:15px;">How do people help others, and what's the tax angle?</p>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#43</span> Philanthropy</div><div class="card-def"><p>Donating money, time, or resources to help others.</p><p class="card-trick">\u{1F4A1} Phil = love, anthropy = people. Love of people.</p></div></div>
+
+<div class="card star" onclick="toggleDef(this)"><div class="card-term"><span class="num">#44</span> <span class="star-icon">\u{2B50}</span> 501(c)(3) Nonprofit</div><div class="card-def"><p>A tax-exempt charity recognized by the IRS. Donations may be tax-deductible.</p><p class="card-trick">\u{1F4A1} 501c3 = the magic number for REAL charities</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#45</span> Charitable Tax Deduction</div><div class="card-def"><p>Donate to charity \u{2192} lower your taxable income.</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#46</span> In-Kind Donation</div><div class="card-def"><p>Donating STUFF instead of money — clothes, food, services.</p><p class="card-trick">\u{1F4A1} In-Kind = not cash, it's KIND (things)</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#47</span> Matching Gift</div><div class="card-def"><p>Your employer matches what you donate — doubles the impact.</p><p class="card-trick">\u{1F4A1} You give $100, company gives $100 too</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#48</span> Mutual Aid</div><div class="card-def"><p>Neighbors helping neighbors directly — no charity middleman.</p><p class="card-trick">\u{1F4A1} GoFundMe energy — community helps community</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#49</span> Charity Watchdog</div><div class="card-def"><p>Orgs that rate charities — Charity Navigator, GiveWell.</p><p class="card-trick">\u{1F4A1} Like Yelp for charities — are they legit?</p></div></div>
+
+<div class="card" onclick="toggleDef(this)"><div class="card-term"><span class="num">#50</span> Overhead Ratio</div><div class="card-def"><p>% of a nonprofit's budget spent on admin vs. actual programs.</p><p class="card-trick">\u{1F4A1} Low overhead = more money goes to the cause</p></div></div>
+
+</div>
+
+<!-- QUIZ 1 -->
+<div class="section" id="quiz1">
+<h2>\u{1F4DD} Practice Quiz 1 — Multiple Choice</h2>
+<p style="color:#9a9a9a;margin-bottom:20px;">Tap the answer you think is right. 20 questions.</p>
+<div class="score-bar"><div class="score-num" id="score1">0/20</div><div class="score-label">Score</div></div>
+<div id="q1"></div>
+</div>
+
+<!-- QUIZ 2 -->
+<div class="section" id="quiz2">
+<h2>\u{1F4DD} Practice Quiz 2 — Scenario-Based</h2>
+<p style="color:#9a9a9a;margin-bottom:20px;">Real-world situations. These are harder but help you THINK. 10 questions.</p>
+<div class="score-bar"><div class="score-num" id="score2">0/10</div><div class="score-label">Score</div></div>
+<div id="q2"></div>
+</div>
+
+<!-- FILL IN BLANK -->
+<div class="section" id="fill">
+<h2>\u{270D}\u{FE0F} Fill in the Blank</h2>
+<p style="color:#9a9a9a;margin-bottom:20px;">Type the answer, then tap Check. Say it out loud first! 20 questions.</p>
+<div class="score-bar"><div class="score-num" id="score3">0/20</div><div class="score-label">Score</div></div>
+<div id="q3"></div>
+</div>
+
+<!-- STUDY TIPS -->
+<div class="section" id="tips">
+<h2>\u{1F4A1} Study Tips for You</h2>
+<div class="tips">
+<ul>
+<li><strong>\u{23F1}\u{FE0F} 15-minute chunks.</strong> Set a timer. Study for 15 min, break for 5. Repeat. Don't try to do it all at once.</li>
+<li><strong>\u{1F50A} Say it out loud.</strong> Read the term, then SAY the definition without looking. Hearing yourself helps it stick.</li>
+<li><strong>\u{2B50} Star terms first.</strong> Short on time? The \u{2B50} starred cards are the must-knows. Nail those first.</li>
+<li><strong>\u{1F4F1} Use this on your phone.</strong> Scroll through cards on the couch, in the car, wherever. Tap to reveal.</li>
+<li><strong>\u{1F3AF} Take the quizzes AFTER cards.</strong> Study Section 1 cards \u{2192} take quiz questions from Section 1 \u{2192} then Section 2, etc.</li>
+<li><strong>\u{1F9E0} Memory tricks work.</strong> "NET = fishing net = what you catch" — silly tricks help you remember under pressure.</li>
+<li><strong>\u{1F634} Sleep on it.</strong> Study tonight, sleep, review in the morning. Your brain organizes information while you sleep.</li>
+<li><strong>\u{1F3B5} Background music is OK.</strong> Lo-fi beats or instrumental music can help focus. Lyrics will distract.</li>
+</ul>
+</div>
+</div>
+
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggleDef(card) {
+  const def = card.querySelector('.card-def');
+  def.classList.toggle('show');
+}
+
+// Quiz data
+const quiz1 = [
+  {q:"You earn $4,000/month but only $3,100 hits your bank. The $3,100 is your:", o:["Gross income","Commission","Net income","Overtime pay"], a:2},
+  {q:"The W-4 is:", o:["A year-end tax form from your employer","A form YOU fill out when starting a job","The college financial aid application","A health insurance form"], a:1},
+  {q:"FICA taxes fund:", o:["State disability insurance","Social Security and Medicare","Federal student loans","Renters insurance"], a:1},
+  {q:"A freelance graphic designer with no taxes withheld is a:", o:["Salaried employee","Minimum wage worker","1099/gig worker","Work-study participant"], a:2},
+  {q:"FAFSA stands for:", o:["Federal Application for Financial Student Assistance","Free Application for Federal Student Aid","Financial Aid for Students Application","Federal Aid for State Assistance"], a:1},
+  {q:"Net Price of college is:", o:["Total sticker price","Cost of attendance divided by 4 years","Actual amount after subtracting grants and scholarships","Interest on student loans"], a:2},
+  {q:"Which NEVER needs to be repaid?", o:["Direct Subsidized Loan","Direct Unsubsidized Loan","Pell Grant","Loan Principal"], a:2},
+  {q:"A Direct Subsidized Loan is better because:", o:["It has a lower principal","Government pays interest while you're in school","It never has to be repaid","It's available to all students"], a:1},
+  {q:"You pay $200/month for car insurance. The $200 is your:", o:["Deductible","Premium","Copay","Coinsurance"], a:1},
+  {q:"You crash into a parked car. Which pays for the OTHER car?", o:["Collision","Comprehensive","Liability","Renters insurance"], a:2},
+  {q:"A tree falls on your parked car. Which covers YOUR car?", o:["Liability","Collision","Comprehensive","Coinsurance"], a:2},
+  {q:"You've hit your out-of-pocket maximum. For the rest of the year:", o:["You pay 20% coinsurance","Insurance pays 100%","Your deductible resets","You need a new plan"], a:1},
+  {q:"An 80/20 coinsurance split means:", o:["You pay 80%, insurance pays 20%","Insurance pays 80%, you pay 20%","Your deductible is 80%","You owe $80 per visit"], a:1},
+  {q:"A 501(c)(3) nonprofit means:", o:["Most expensive charity type","Donations may be tax-deductible and org is tax-exempt","Must spend 50% on overhead","Only for religious organizations"], a:1},
+  {q:"Your employer matches your $50 donation. This is a:", o:["Mutual aid program","Matching gift","In-kind donation","Charitable tax deduction"], a:1},
+  {q:"Charity Navigator is an example of a:", o:["501(c)(3) nonprofit","Matching gift program","Charity watchdog","Mutual aid network"], a:2},
+  {q:"An in-kind donation is:", o:["Money donated to a 501(c)(3)","A non-cash contribution like clothing or food","A corporate matching gift","A federal tax form"], a:1},
+  {q:"Which CA program auto-creates college savings for public school students?", o:["Cal Grant","CADAA","CalKIDS","Covered California"], a:2},
+  {q:"The Student Aid Index (SAI) is:", o:["Total cost of college","A number showing financial aid eligibility","Interest rate on loans","Minimum GPA for scholarships"], a:1},
+  {q:"ROI for college means:", o:["Total loans borrowed","Comparing cost of degree against future earnings","Return from campus investments","University's overhead ratio"], a:1}
+];
+
+const quiz2 = [
+  {q:"Maria works at a coffee shop for $16.50/hr and worked 44 hours. Her GROSS pay is:", o:["$726.00","$759.00 (40\u{00D7}$16.50 + 4\u{00D7}$24.75)","$660.00","$792.00"], a:1},
+  {q:"Jake's W-2 shows $38,000 earned but he received $29,500. The $8,500 difference is:", o:["His commission","His taxes and payroll deductions","His employee benefits","His overtime pay"], a:1},
+  {q:"Priya's COA is $25,000. She gets a $7,000 Pell Grant and $3,000 scholarship. Net Price:", o:["$35,000","$25,000","$15,000","$10,000"], a:2},
+  {q:"Two students borrow $20,000. Student A gets subsidized, B gets unsubsidized. After 4 years, who owes MORE?", o:["Student A","Student B (interest has been building)","They owe the same","Neither"], a:1},
+  {q:"Sam pays a $500 deductible. Coinsurance is 80/20. Remaining bill is $2,000. Sam owes TOTAL:", o:["$500","$900 ($500 + 20% of $2,000)","$2,500","$400"], a:1},
+  {q:"Lisa's car is stolen from a parking lot. Which insurance?", o:["Liability","Collision","Comprehensive","Renters"], a:2},
+  {q:"You donate $500 in clothes and household items to Goodwill. This is:", o:["A matching gift","Mutual aid","An in-kind donation","A premium"], a:2},
+  {q:"A nonprofit spends 85% on programs and 15% on admin. Its overhead ratio is:", o:["85%","15%","100%","70%"], a:1},
+  {q:"Carlos drives for DoorDash. At tax time he receives a:", o:["W-2","W-4","1099","FAFSA"], a:2},
+  {q:"Emma wants to compare health insurance plans in CA. She should visit:", o:["FAFSA.gov","Covered California","CalKIDS","Charity Navigator"], a:1}
+];
+
+const fillBlanks = [
+  {q:"_______ income is BEFORE deductions.", a:["gross"]},
+  {q:"_______ income is AFTER deductions (take-home pay).", a:["net"]},
+  {q:"The W-__ is the form YOU fill out at a new job.", a:["4","w-4","w4"]},
+  {q:"The W-__ is the form your EMPLOYER sends at tax time.", a:["2","w-2","w2"]},
+  {q:"FICA pays for Social Security and _______.", a:["medicare"]},
+  {q:"Overtime in CA is ___\u{00D7} your regular rate.", a:["1.5","1.5x"]},
+  {q:"FAFSA is the application for federal _______.", a:["student aid","financial aid"]},
+  {q:"Net Price = COA minus _______ and scholarships.", a:["grants"]},
+  {q:"A _______ loan has interest paid by government while in school.", a:["subsidized","direct subsidized"]},
+  {q:"Your monthly insurance payment is called a _______.", a:["premium"]},
+  {q:"The amount you pay BEFORE insurance kicks in is the _______.", a:["deductible"]},
+  {q:"After the deductible, your % share is called _______.", a:["coinsurance"]},
+  {q:"The most you'll EVER pay in a year is the _______.", a:["out-of-pocket maximum","out of pocket maximum","oop max"]},
+  {q:"_______ coverage pays when YOU cause damage to others.", a:["liability"]},
+  {q:"_______ coverage pays for YOUR car after a crash.", a:["collision"]},
+  {q:"_______ coverage pays for theft, fire, vandalism.", a:["comprehensive"]},
+  {q:"A 501(c)(3) is a tax-exempt _______.", a:["nonprofit","charity","charitable organization"]},
+  {q:"Donating clothes instead of cash is an _______ donation.", a:["in-kind","in kind"]},
+  {q:"Your employer matching your donation is a _______ gift.", a:["matching"]},
+  {q:"Organizations that rate charities are called charity _______.", a:["watchdogs","watchdog"]}
+];
+
+let scores = {quiz1:0, quiz2:0, fill:0};
+
+function buildQuiz(data, containerId, scoreId) {
+  const c = document.getElementById(containerId);
+  data.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = '<p>' + (i+1) + '. ' + q.q + '</p>' +
+      q.o.map((o, j) => '<button class="quiz-opt" onclick="checkAnswer(this,' + j + ',' + q.a + ',\'' + scoreId + '\',' + data.length + ')">' + o + '</button>').join('');
+    c.appendChild(div);
+  });
+}
+
+function checkAnswer(btn, selected, correct, scoreId, total) {
+  const parent = btn.parentElement;
+  if (parent.dataset.answered) return;
+  parent.dataset.answered = 'true';
+  const buttons = parent.querySelectorAll('.quiz-opt');
+  if (selected === correct) {
+    btn.classList.add('correct');
+    scores[scoreId] = (scores[scoreId] || 0) + 1;
+  } else {
+    btn.classList.add('wrong');
+    buttons[correct].classList.add('reveal');
+  }
+  buttons.forEach(b => b.style.pointerEvents = 'none');
+  document.getElementById(scoreId === 'quiz1' ? 'score1' : 'score2').textContent = scores[scoreId] + '/' + total;
+}
+
+function buildFill(data, containerId) {
+  const c = document.getElementById(containerId);
+  data.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'fib';
+    div.innerHTML = '<p class="fib-q">' + (i+1) + '. ' + q.q + '</p>' +
+      '<input class="fib-input" id="fib' + i + '" placeholder="Type your answer...">' +
+      '<button class="fib-btn" onclick="checkFill(' + i + ')">Check</button>' +
+      '<div class="fib-answer" id="fiba' + i + '">\u{2705} ' + q.a[0].charAt(0).toUpperCase() + q.a[0].slice(1) + '</div>';
+    div.dataset.answers = JSON.stringify(q.a);
+    c.appendChild(div);
+  });
+}
+
+function checkFill(i) {
+  const input = document.getElementById('fib' + i);
+  const answer = document.getElementById('fiba' + i);
+  const div = input.closest('.fib');
+  const answers = JSON.parse(div.dataset.answers);
+  const val = input.value.trim().toLowerCase();
+  if (answers.some(a => val.includes(a.toLowerCase()))) {
+    answer.style.display = 'block';
+    answer.style.color = '#4ecdc4';
+    input.style.borderColor = '#4ecdc4';
+    scores.fill++;
+  } else {
+    answer.style.display = 'block';
+    answer.innerHTML = '\u{274C} Answer: ' + answers[0].charAt(0).toUpperCase() + answers[0].slice(1);
+    answer.style.color = '#ff6666';
+    input.style.borderColor = '#ff4444';
+  }
+  document.getElementById('score3').textContent = scores.fill + '/20';
+}
+
+buildQuiz(quiz1, 'q1', 'quiz1');
+buildQuiz(quiz2, 'q2', 'quiz2');
+buildFill(fillBlanks, 'q3');
+</script>
+</body>
+</html>
